@@ -1,0 +1,32 @@
+# Paths are relative to this file. Choose coronary, fundus, or auto (detect per image).
+datasets:
+  ARCADE:
+    type: coronary
+    input: ../datasets/ARCADE
+    output: ../datasets_pipeline_outputs/ARCADE
+  mydata:
+    type: auto
+    optional: true
+    input: ../datasets/mydata
+    output: ../datasets_pipeline_outputs/mydata
+
+visualization: step1_4_output_WebVisualization  # Subdirectory under each dataset output directory
+workers: 4
+
+preprocess:
+  percentile: 1.0
+  floor_factor: 0.9
+  exposure_median: 0.5
+
+high_dice:
+  sigmas: [1, 1.5, 2, 3, 4, 5]
+  tau: 0.75
+
+high_recall:
+  area_scale: 1.0  # Lower values reduce the area added at the 0.5 threshold.
+  allowance:
+    coronary: 0.06
+    fundus: 0.11
+
+hessian_features:
+  max_sigma: 9  # Compute each integer scale from 1 through max_sigma.

@@ -1,0 +1,30 @@
+# Local workspace
+/AGENTS.md
+/PROGRESS_LOG.md
+.claude/
+.vscode/
+.idea/
+.env
+.venv/
+venv/
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Private inputs and generated files
+/datasets/*
+!/datasets/README.md
+!/datasets/ARCADE/
+!/datasets/mydata/
+/datasets/mydata/*
+!/datasets/mydata/.gitkeep
+/datasets_pipeline_outputs/*
+!/datasets_pipeline_outputs/README.md
+/step2_SGFormer/runs/
+*.pt
+*.pth
+*.ckpt
+*.log

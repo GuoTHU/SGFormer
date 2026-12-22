@@ -1,0 +1,8 @@
+numpy==2.2.6
+scipy==1.15.3
+opencv-python-headless==5.1.0.95
+Pillow==12.2.0
+PyYAML==6.0.3
+scikit-image==0.25.2
+matplotlib==3.10.8
+torch==2.5.1

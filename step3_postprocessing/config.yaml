@@ -1,0 +1,87 @@
+# Default method for each inference dataset. All methods use a threshold of 0.5.
+defaults:
+  ARCADE: core
+  mydata: ridges
+
+# Regional fusion and component cleanup for the adaptive and core methods.
+adaptive:
+  inner_weight: 0.20
+  inner_ratio: 0.40
+  inner_scale: 8.0
+  outer_weight: 0.20
+  outer_ratio: 0.45
+  decay: 16.0
+  strength: 0.45
+  holes: 20
+  gap: 2
+  area: 70
+
+# Extra protection inside dense pseudo-label regions.
+core:
+  density_scale: 3.0
+  min_density: 0.85
+  prior_scale: 4.0
+  prior_weights: [0.40, 0.35, 0.25]  # Label, smoothed label, and diffusion
+  prior_weight: 0.51
+
+# Ridge filtering shared by ridges, adaptive, core, and full.
+ridges:
+  pre:
+    clean: 20
+    source: vote
+    weight: 0.1
+    line:
+      span: 0.6
+      coverage: 0.7
+      band: 2
+      margin: 4
+  detectors:
+  - rule:
+      length: 100
+      cover: 0.65
+      confidence: 0.65
+      extension: 0.25
+      outside: 25
+  - detect:
+      angle: 0.18
+      band: 4
+    rule:
+      length: 100
+      cover: 0.5
+      confidence: 0.8
+      extension: 0.25
+  - rule:
+      length: 100
+      cover: 0.4
+      confidence: 0.6
+      extension: 0.6
+  remove:
+    protect: 0.75
+    radius: 5
+
+# Fusion profiles using SGA_PL pseudo-labels.
+sgapl:
+  light:
+    method: joint
+    model: standalone
+    w: 0.5
+    r: 3.0
+    alpha: 0.4
+    beta: 0.2
+    steps: 4
+  gaussian:
+    method: weighted
+    model: p
+    kind: gaussian
+    w: 0.5
+    r: 2.0
+    alpha: 0.5
+    mix: 0.0
+  full:
+    method: joint
+    model: protect
+    w: 0.51
+    r: 4.0
+    alpha: 0.35
+    beta: 0.25
+    steps: 16
